@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    container_name: streamwatch_backend
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: streamwatch_frontend
+    ports:
+      - "80:80"        # Standard HTTP port
+      - "5173:80"      # Familiar dev port as alternative
+    depends_on:
+      - backend
+    restart: unless-stopped

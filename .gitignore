@@ -1,0 +1,21 @@
+# Node modules e build
+frontend/node_modules/
+frontend/dist/
+
+# Python
+backend/venv/
+backend/__pycache__/
+*.pyc
+*.pyo
+
+# Ambienti (sicurezza)
+.env
+backend/.env
+frontend/.env
+
+# Database Locali
+backend/tmdb_cache.db
+
+# OS
+.DS_Store
+Thumbs.db
