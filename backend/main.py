@@ -38,9 +38,8 @@ async def upload_csv(file: UploadFile = File(...)):
         # Estrae i dati filtrando le righe vuote o senza titolo
         movies = df[[title_col, 'Year']].dropna(subset=[title_col]).rename(columns={title_col: 'Title'}).to_dict('records')
         
-        # Per ora limitiamo a 100 per evitare rate limit e lunghi tempi di attesa 
-        # (si può implementare paginazione o websocket in futuro)
-        movies = movies[:100] 
+        # Rimosso il limite di 100 film per supportare intere watchlist
+        # movies = movies[:100] 
         
         results = await process_movies(movies)
         return {"movies": results}
